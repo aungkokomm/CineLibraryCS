@@ -1656,6 +1656,7 @@ public sealed partial class LibraryPage : Page
         var key = _vm.UserListId is int listId ? $"list:{listId}"
                 : _vm.Genre is string genreKey ? $"genre:{genreKey}"
                 : _vm.FilterActor is string actorKey ? $"actor:{actorKey}"
+                : _vm.TagId is int tagKey ? $"tag:{tagKey}"
                 : page?.ToString();
         key = $"{key}|{_vm.WatchedFilter}|{_vm.FilterAudio}";
         if (key == _shownRowKey) { ApplyContinueGroups(); return; }
@@ -1665,6 +1666,7 @@ public sealed partial class LibraryPage : Page
         var shows = _vm.UserListId is int id ? db.GetTvShowsInList(id, AppState.Instance.Connected)
                   : _vm.Genre is string genre ? db.GetTvShowsInGenre(genre, AppState.Instance.Connected)   // v4.8.0 (#25): By Genre
                   : _vm.FilterActor is string actor ? db.GetTvShowsWithActor(actor, AppState.Instance.Connected)   // 5.4.0: their shows
+                  : _vm.TagId is int tag ? db.GetTvShowsWithTag(tag, AppState.Instance.Connected)   // 5.5.6 (#26): a tag's shows
                   : page is { } p ? db.GetTvShowsForPage(p, AppState.Instance.Connected)
                   : new List<TvShowListItem>();
         shows = ByWatched(shows);

@@ -6,6 +6,11 @@ Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 > Per-release notes for the 2.x and early-3.x versions between the two
 > entries below live on the [Releases](https://github.com/aungkokomm/CineLibraryCS/releases) page.
 
+## [5.5.6] - 2026-11-30
+
+### Fixed
+- A tag's page (Browse → Tags, or a tag in the sidebar) listed only its movies, though the tag's count includes its TV shows (#26). Its shows are now in a TV shows row above the movies, as on a list's or a genre's page, whether the tag is yours or the `.nfo`'s.
+
 ## [5.5.5] - 2026-11-18
 
 ### Fixed

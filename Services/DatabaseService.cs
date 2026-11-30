@@ -5463,6 +5463,23 @@ LIMIT @most";
         return ReadShowListItems(cmd, connected);
     }
 
+    /// <summary>5.5.6 (#26): a tag's TV shows, yours or the .nfo's, as the Tags page counts them, for the tag's page.</summary>
+    [MethodImpl(MethodImplOptions.Synchronized)]
+    public List<Models.TvShowListItem> GetTvShowsWithTag(int tagId, IReadOnlyDictionary<string, string> connected)
+    {
+        using var cmd = _conn.CreateCommand();
+        cmd.CommandText = $@"
+            SELECT {ShowListItemColumns}
+              FROM tv_shows s
+              LEFT JOIN drives d ON d.volume_serial = s.volume_serial
+             WHERE s.is_missing = 0 AND s.archived_at IS NULL
+               AND (EXISTS (SELECT 1 FROM tv_show_tags st WHERE st.show_id=s.id AND st.tag_id=@tag)
+                    OR EXISTS (SELECT 1 FROM tv_show_nfo_tags nt WHERE nt.show_id=s.id AND nt.tag_id=@tag))
+             ORDER BY s.sort_title, s.title";
+        cmd.Parameters.AddWithValue("@tag", tagId);
+        return ReadShowListItems(cmd, connected);
+    }
+
     /// <summary>5.4.0: an actor's TV shows, for their page; or (<paramref name="gone"/>) the ones in Watched &amp; Gone.</summary>
     [MethodImpl(MethodImplOptions.Synchronized)]
     public List<Models.TvShowListItem> GetTvShowsWithActor(string actor, IReadOnlyDictionary<string, string> connected, bool gone = false)
